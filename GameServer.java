@@ -91,7 +91,7 @@ public class GameServer {
     // 2. THE WEB SERVER
     // ---------------------------------------------------------------
     public static void main(String[] args) throws IOException {
-        int port = 8080;
+        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/", GameServer::serveHome);
         server.createContext("/api/new", GameServer::newGame);
